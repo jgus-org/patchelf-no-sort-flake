@@ -2,15 +2,17 @@
   "nodes": {
     "flake-lib": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1793217726,
-        "narHash": "sha256-uwj27cNvUFOZKjo1mIkHDAsgXChYYZS9EccUC3R98xQ=",
+        "lastModified": 1795567614,
+        "narHash": "sha256-H4XFp4dVX3vZD+JSn1UQUqWs4IIN75S8qT5rFDOBNGQ=",
         "owner": "jgus-org",
         "repo": "flake-lib",
-        "rev": "30a0cf92b18ffce5a3a1368b11513f1c9fc8381a",
+        "rev": "f40f40eebac81792c3f554db3b2fc51187ec2b54",
         "type": "github"
       },
       "original": {
@@ -31,22 +33,6 @@
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1792506237,
-        "narHash": "sha256-Q/8KLB6jNfpaUN1HAedE/u/Et9feE/zYSsutBLKrCFk=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "5adc50831c259f87faeb09ddf930d43597197473",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
@@ -55,7 +41,7 @@
     "root": {
       "inputs": {
         "flake-lib": "flake-lib",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       }
     },
     "treefmt-nix": {
