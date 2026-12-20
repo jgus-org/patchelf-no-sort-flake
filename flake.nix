@@ -25,7 +25,7 @@
               prev.cudaPackages.overrideScope (
                 _self: super: {
                   libcufile = super.libcufile.overrideAttrs (old: {
-                    # Append rather than prepend: the last nativeBuildInputs entry wins on PATH, which puts this ahead of the patchelf that autoPatchelfHook brings in. Shadowing the tool is the only route. The addDriverRunpath hook hard-codes its patchelf arguments, so patchelfFlags cannot reach this package.
+                    # Append so this wrapper precedes autoPatchelfHook's patchelf on PATH.
                     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
                       (prev.runCommand "patchelf-no-sort" { } ''
                         mkdir -p "$out/bin"
