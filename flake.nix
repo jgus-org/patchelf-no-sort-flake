@@ -18,28 +18,35 @@
     }:
     {
       overlays.default = _final: prev: {
-        cudaPackages =
-          prev.lib.warnIf (prev.lib.versionOlder "0.19.2" prev.patchelf.version)
-            "patchelf ${prev.patchelf.version} is newer than 0.19.2, the version carrying the NixOS/patchelf#674 regression. The fix (#668) may have landed, so this overlay may be unnecessary."
-            (
-              prev.cudaPackages.overrideScope (
-                _self: super: {
-                  libcufile = super.libcufile.overrideAttrs (old: {
+        cudaPackages = prev.cudaPackages.overrideScope (
+          _self: super:
+          let
+            buildPatchelf = prev.lib.findFirst (
+              p: p.pname or "" == "patchelf"
+            ) null super.libcufile.nativeBuildInputs;
+            buildPatchelfVersion = buildPatchelf.version or "";
+          in
+          {
+            libcufile =
+              prev.lib.warnIf (buildPatchelfVersion != "" && prev.lib.versionOlder "0.19.2" buildPatchelfVersion)
+                "libcufile builds with patchelf ${buildPatchelfVersion}, newer than 0.19.2, the version carrying the NixOS/patchelf#674 regression. The fix (#668) may have landed, so this overlay may be unnecessary."
+                (
+                  super.libcufile.overrideAttrs (old: {
                     # Append so this wrapper precedes autoPatchelfHook's patchelf on PATH.
                     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
                       (prev.runCommand "patchelf-no-sort" { } ''
                         mkdir -p "$out/bin"
                         cat > "$out/bin/patchelf" <<'EOF'
                         #!/bin/sh
-                        exec ${prev.patchelf}/bin/patchelf --no-sort "$@"
+                        exec ${if buildPatchelf != null then buildPatchelf else prev.patchelf}/bin/patchelf --no-sort "$@"
                         EOF
                         chmod +x "$out/bin/patchelf"
                       '')
                     ];
-                  });
-                }
-              )
-            );
+                  })
+                );
+          }
+        );
       };
     }
     // flake-lib.lib.eachDefaultLinuxSystem (
