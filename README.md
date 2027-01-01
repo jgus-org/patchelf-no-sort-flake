@@ -21,6 +21,6 @@ pkgs = import nixpkgs {
 - The flag suppresses the program-header reordering patchelf does when it must make room for a longer RUNPATH. On NVIDIA's prebuilt `gdscheck` that reordering leaves two `PT_LOAD` segments straddling the insertion point, and patchelf aborts with `assert(splitIndex == -1)`.
 - The overlay covers only `cudaPackages.libcufile`. Other packages reaching the same assertion need their own override.
 - `patchelfFlags` is not an alternative for this package. The `addDriverRunpath` hook hard-codes its patchelf arguments, so the flag reaches this package only by shadowing the tool on `PATH`.
-- Evaluation warns when the package set carries a patchelf version later than 0.19.2. Re-check whether [the upstream fix](https://github.com/NixOS/patchelf/pull/668) has landed at that point.
+- Evaluation warns when the patchelf in `cudaPackages.libcufile`'s build inputs is later than 0.19.2. Re-check whether [the upstream fix](https://github.com/NixOS/patchelf/pull/668) has landed at that point.
 
 See [LICENSE.md](LICENSE.md) for licensing and copyright, and [NOTICE.md](NOTICE.md) for the terms of upstream and distributed artifacts.
